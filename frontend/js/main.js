@@ -42,6 +42,7 @@ import { renderTeacherQuestionBank } from "./pages/teacher/question-bank.js";
 import { renderTeacherQuestionBankShared } from "./pages/teacher/question-bank-shared.js";
 import { renderTeacherLibrary } from "./pages/teacher/library.js";
 import { renderTeacherAnalytics } from "./pages/teacher/analytics.js";
+import { renderTeacherReport } from "./pages/teacher/report.js";
 import { renderTeacherAnalyticsDifficulties } from "./pages/teacher/analytics-difficulties.js";
 import { renderTeacherAnalyticsEvolution } from "./pages/teacher/analytics-evolution.js";
 import { renderTeacherSchedules } from "./pages/teacher/schedules.js";
@@ -54,6 +55,7 @@ import { renderStudentGrades } from "./pages/student/grades.js";
 import { renderStudentAttendance } from "./pages/student/attendance.js";
 import { renderStudentAttendanceJustifications } from "./pages/student/attendance-justifications.js";
 import { renderStudentRecord } from "./pages/student/record.js";
+import { renderStudentReport } from "./pages/student/report.js";
 import { renderStudentStudyPlans } from "./pages/student/study-plans.js";
 import { renderStudentStudySessions } from "./pages/student/study-sessions.js";
 import { renderStudentLibrary } from "./pages/student/library.js";
@@ -202,6 +204,7 @@ async function renderRoute(route, role, user) {
                 "question-bank-shared": renderTeacherQuestionBankShared,
                 library: renderTeacherLibrary,
                 analytics: renderTeacherAnalytics,
+                "teacher-report": renderTeacherReport,
                 "analytics-difficulties": renderTeacherAnalyticsDifficulties,
                 "analytics-evolution": renderTeacherAnalyticsEvolution,
                 schedules: renderTeacherSchedules,
@@ -257,6 +260,7 @@ async function renderRoute(route, role, user) {
                 attendance: renderStudentAttendance,
                 "attendance-justifications": renderStudentAttendanceJustifications,
                 record: renderStudentRecord,
+                "student-report": renderStudentReport,
                 "study-plans": renderStudentStudyPlans,
                 "study-sessions": renderStudentStudySessions,
                 library: renderStudentLibrary,

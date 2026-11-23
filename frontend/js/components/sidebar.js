@@ -26,6 +26,7 @@ const navigation = {
             { route: "attendance-justifications", label: "Justificativas" },
         ]},
         { route: "record", label: "Histórico acadêmico", icon: "school" },
+        { route: "student-report", label: "Meu relatório", icon: "chart" },
                 { label: "Biblioteca", icon: "book", children: [
             { route: "library", label: "Explorar biblioteca" },
         ]},
@@ -64,6 +65,7 @@ const navigation = {
         ]},
         { label: "Desempenho", icon: "chart", children: [
             { route: "analytics", label: "Turmas" },
+            { route: "teacher-report", label: "Relatório da turma" },
             { route: "analytics-difficulties", label: "Dificuldades" },
             { route: "analytics-evolution", label: "Evolução" },
         ]},

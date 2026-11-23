@@ -53,6 +53,13 @@ from app.services.ai.context_builder import (
 )
 
 
+from app.services.ai.pedagogical_firewall import (
+    inspect_student_ai_request,
+    wrap_student_message_for_ai,
+    firewall_student_response,
+    sanitize_student_metrics,
+)
+
 router = APIRouter(
     prefix="/mentor-ai",
     tags=["Mentor Edu AI"],
@@ -98,6 +105,10 @@ def student_profile(
     metrics = build_student_metrics(
         db,
         current_user,
+    )
+
+    metrics = sanitize_student_metrics(
+        metrics
     )
 
     profile = classify_profile(metrics)
@@ -154,9 +165,29 @@ def student_chat(
     ),
     db: Session = Depends(get_db),
 ):
+    firewall = inspect_student_ai_request(
+        db,
+        current_user,
+        payload.mensagem,
+    )
+
+    if firewall["blocked"]:
+        return firewall_student_response(
+            firewall,
+            tutor=False,
+        )
+
+    firewall_message = wrap_student_message_for_ai(
+        payload.mensagem
+    )
+
     metrics = build_student_metrics(
         db,
         current_user,
+    )
+
+    metrics = sanitize_student_metrics(
+        metrics
     )
 
     instructions = """
@@ -184,7 +215,7 @@ Seu objetivo é ENSINAR.
                     ensure_ascii=False,
                 )
                 + "\n\nPERGUNTA DO ALUNO:\n"
-                + payload.mensagem
+                + firewall_message
             ),
             smart=False,
 )
@@ -1025,9 +1056,29 @@ def student_tutor_v1(
     Tutor IA personalizado do aluno.
     Usa somente contexto pedagógico do usuário autenticado.
     """
+    firewall = inspect_student_ai_request(
+        db,
+        current_user,
+        payload.mensagem,
+    )
+
+    if firewall["blocked"]:
+        return firewall_student_response(
+            firewall,
+            tutor=True,
+        )
+
+    firewall_message = wrap_student_message_for_ai(
+        payload.mensagem
+    )
+
     metrics = build_student_metrics(
         db,
         current_user,
+    )
+
+    metrics = sanitize_student_metrics(
+        metrics
     )
 
     metrics["mentor10c_adaptive"] = (
@@ -1039,7 +1090,7 @@ def student_tutor_v1(
 
     try:
         return _run_student_tutor(
-            mensagem=payload.mensagem,
+            mensagem=firewall_message,
             metrics=metrics,
         )
     except Exception as error:

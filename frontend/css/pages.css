@@ -1182,3 +1182,1043 @@ body[data-role="suporte"] .content-surface { overflow: visible; }
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =========================================================
+   MENTOR.EDU - ETAPA 12A - RELATORIO INDIVIDUAL DO ALUNO
+   ========================================================= */
+
+.student-report {
+    display: grid;
+    gap: 18px;
+}
+
+.student-report-hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 4px 0 2px;
+}
+
+.student-report-hero h1 {
+    margin: 4px 0 6px;
+    font-size: clamp(2rem, 3vw, 2.65rem);
+    line-height: 1.05;
+}
+
+.student-report-hero p,
+.student-report-section__head p,
+.student-report-note,
+.student-report-footer {
+    color: var(--text-muted, #667085);
+}
+
+.student-report-hero p {
+    margin: 0;
+    max-width: 760px;
+}
+
+.student-report-eyebrow {
+    color: var(--primary, #6d28d9);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.student-report-status {
+    border: 1px solid rgba(109, 40, 217, 0.2);
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: rgba(109, 40, 217, 0.08);
+    color: var(--primary, #6d28d9);
+    font-size: 0.82rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.student-report-warning {
+    border: 1px solid #f4d58d;
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: #fff9e9;
+    color: #7a5b00;
+    font-size: 0.9rem;
+}
+
+.student-report-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.student-report-metric,
+.student-report-section {
+    border: 1px solid var(--border, #e4e7ec);
+    border-radius: 20px;
+    background: var(--surface, #fff);
+    box-shadow: 0 10px 30px rgba(16, 24, 40, 0.045);
+}
+
+.student-report-metric {
+    min-height: 132px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.student-report-metric__label {
+    color: var(--text-muted, #667085);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.student-report-metric__value {
+    margin: 7px 0 4px;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.student-report-metric__detail {
+    color: var(--text-muted, #667085);
+    font-size: 0.86rem;
+}
+
+.student-report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.student-report-section {
+    padding: 20px;
+}
+
+.student-report-section--wide {
+    width: 100%;
+}
+
+.student-report-section__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.student-report-section__head h2 {
+    margin: 0 0 4px;
+    font-size: 1.15rem;
+}
+
+.student-report-section__head p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.student-report-link,
+.student-report-suggestion button {
+    border: 1px solid rgba(109, 40, 217, 0.25);
+    border-radius: 10px;
+    padding: 8px 12px;
+    background: #fff;
+    color: var(--primary, #6d28d9);
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.student-report-link:hover,
+.student-report-suggestion button:hover {
+    background: rgba(109, 40, 217, 0.06);
+}
+
+.student-report-stat-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.student-report-stat-list > div,
+.student-report-study-summary > div {
+    border-radius: 14px;
+    background: var(--surface-soft, #f8f7fb);
+    padding: 14px;
+}
+
+.student-report-stat-list span,
+.student-report-study-summary span {
+    display: block;
+    color: var(--text-muted, #667085);
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+}
+
+.student-report-stat-list strong,
+.student-report-study-summary strong {
+    font-size: 1.25rem;
+}
+
+.student-report-note {
+    margin: 14px 0 0;
+    font-size: 0.82rem;
+}
+
+.student-report-study-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.student-report-session-list {
+    display: grid;
+}
+
+.student-report-session {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 2px;
+    border-top: 1px solid var(--border, #eaecf0);
+}
+
+.student-report-session:first-child {
+    border-top: 0;
+}
+
+.student-report-session > div:first-child {
+    min-width: 0;
+}
+
+.student-report-session strong,
+.student-report-session span {
+    display: block;
+}
+
+.student-report-session > div:first-child span {
+    margin-top: 3px;
+    color: var(--text-muted, #667085);
+    font-size: 0.87rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.student-report-session__meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted, #667085);
+    font-size: 0.84rem;
+}
+
+.student-report-chip {
+    border-radius: 999px;
+    padding: 5px 9px;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.student-report-chip.is-complete {
+    background: #eafbf1;
+    color: #147a43;
+}
+
+.student-report-chip.is-pending {
+    background: #fff4d6;
+    color: #9a6700;
+}
+
+.student-report-empty {
+    border-radius: 14px;
+    background: var(--surface-soft, #f8f7fb);
+    padding: 18px;
+    color: var(--text-muted, #667085);
+    text-align: center;
+}
+
+.student-report-suggestions {
+    display: grid;
+    gap: 10px;
+}
+
+.student-report-suggestion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 14px;
+    border: 1px solid var(--border, #eaecf0);
+    border-radius: 14px;
+}
+
+.student-report-suggestion strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.student-report-suggestion p {
+    margin: 0;
+    color: var(--text-muted, #667085);
+    font-size: 0.88rem;
+}
+
+.student-report-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 4px 2px 14px;
+    font-size: 0.78rem;
+}
+
+@media (max-width: 1100px) {
+    .student-report-metrics,
+    .student-report-study-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .student-report-hero,
+    .student-report-section__head,
+    .student-report-suggestion,
+    .student-report-session,
+    .student-report-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .student-report-grid,
+    .student-report-metrics,
+    .student-report-study-summary,
+    .student-report-stat-list {
+        grid-template-columns: 1fr;
+    }
+
+    .student-report-session__meta {
+        justify-content: space-between;
+    }
+
+    .student-report-status {
+        align-self: flex-start;
+    }
+}
+
+
+/* =========================================================
+   MENTOR.EDU - ETAPA 12A V2 - LIMPEZA VISUAL / VER MAIS
+   ========================================================= */
+
+.student-report-section__compact-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.student-report-section__compact-copy {
+    min-width: 0;
+}
+
+.student-report-section__compact-copy h2 {
+    margin: 0 0 4px;
+    font-size: 1.14rem;
+}
+
+.student-report-section__compact-copy p {
+    margin: 0;
+    color: var(--text-muted, #667085);
+    font-size: 0.9rem;
+}
+
+.student-report-section__summary {
+    display: inline-flex;
+    margin-top: 9px;
+    color: var(--text, #101828);
+    font-size: 0.84rem;
+    font-weight: 800;
+}
+
+.student-report-expand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 108px;
+    border: 1px solid rgba(109, 40, 217, 0.25);
+    border-radius: 12px;
+    padding: 9px 13px;
+    background: #fff;
+    color: var(--primary, #6d28d9);
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.student-report-expand:hover {
+    background: rgba(109, 40, 217, 0.055);
+}
+
+.student-report-expand__chevron {
+    display: inline-flex;
+    font-size: 1rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.student-report-expand[aria-expanded="true"]
+.student-report-expand__chevron {
+    transform: rotate(180deg);
+}
+
+.student-report-section__details {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border, #eaecf0);
+}
+
+.student-report-section__details[hidden] {
+    display: none !important;
+}
+
+.student-report-details-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 14px;
+}
+
+.student-report-details-actions p {
+    margin: 0;
+    color: var(--text-muted, #667085);
+    font-size: 0.82rem;
+}
+
+.student-report-details-actions button {
+    border: 1px solid rgba(109, 40, 217, 0.25);
+    border-radius: 10px;
+    padding: 8px 12px;
+    background: #fff;
+    color: var(--primary, #6d28d9);
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.student-report-details-actions button:hover {
+    background: rgba(109, 40, 217, 0.055);
+}
+
+.student-report-critical-alert {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid #f5aaa3;
+    border-radius: 18px;
+    padding: 15px 16px;
+    background: #fff3f2;
+    color: #8e1d14;
+    box-shadow: 0 8px 20px rgba(180, 35, 24, 0.04);
+}
+
+.student-report-critical-alert__icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #d92d20;
+    color: #fff;
+    font-weight: 900;
+}
+
+.student-report-critical-alert strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.student-report-critical-alert p {
+    margin: 0;
+    color: #9f2a20;
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.student-report-critical-alert button {
+    border: 1px solid #e98279;
+    border-radius: 10px;
+    padding: 8px 12px;
+    background: #fff;
+    color: #b42318;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.student-report-critical-alert button:hover {
+    background: #fff8f7;
+}
+
+@media (max-width: 760px) {
+    .student-report-section__compact-head,
+    .student-report-details-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .student-report-expand {
+        width: 100%;
+    }
+
+    .student-report-critical-alert {
+        grid-template-columns: auto 1fr;
+        align-items: start;
+    }
+
+    .student-report-critical-alert button {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   MENTOR.EDU - ETAPA 12A V3 FINAL - GERAR RELATORIO
+   ========================================================= */
+
+.student-report-hero__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.student-report-generate {
+    border: 0;
+    border-radius: 12px;
+    padding: 10px 15px;
+    background: var(--primary, #6d28d9);
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(109, 40, 217, 0.16);
+}
+
+.student-report-generate:hover {
+    filter: brightness(0.96);
+}
+
+@media (max-width: 760px) {
+    .student-report-hero__actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .student-report-generate {
+        width: 100%;
+    }
+}
+
+@media print {
+    body.student-report-printing #sidebar,
+    body.student-report-printing .sidebar,
+    body.student-report-printing #topbar,
+    body.student-report-printing .topbar,
+    body.student-report-printing .sidebar-backdrop,
+    body.student-report-printing .student-report-generate,
+    body.student-report-printing .student-report-expand,
+    body.student-report-printing .student-report-details-actions button,
+    body.student-report-printing .student-report-critical-alert button,
+    body.student-report-printing .student-report-suggestion button {
+        display: none !important;
+    }
+
+    body.student-report-printing {
+        background: #fff !important;
+    }
+
+    body.student-report-printing #pageContent,
+    body.student-report-printing .page-content,
+    body.student-report-printing main {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    body.student-report-printing .student-report-section__details[hidden],
+    body.student-report-printing .student-report-section__details {
+        display: block !important;
+    }
+
+    body.student-report-printing .student-report-section,
+    body.student-report-printing .student-report-metrics,
+    body.student-report-printing .student-report-grid,
+    body.student-report-printing .student-report-study-summary {
+        break-inside: avoid;
+        box-shadow: none !important;
+    }
+}
+
+
+/* =========================================================
+   MENTOR.EDU - ETAPA 12B - RELATORIO DO PROFESSOR / TURMA
+   ========================================================= */
+
+.teacher-report {
+    display: grid;
+    gap: 18px;
+}
+
+.teacher-report-hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.teacher-report-hero h1 {
+    margin: 5px 0 6px;
+    font-size: clamp(2rem, 3vw, 2.6rem);
+}
+
+.teacher-report-hero p {
+    margin: 0;
+    color: var(--text-muted, #667085);
+    max-width: 780px;
+}
+
+.teacher-report-eyebrow {
+    color: var(--primary, #6d28d9);
+    font-size: .78rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+}
+
+.teacher-report-primary {
+    border: 0;
+    border-radius: 12px;
+    padding: 11px 16px;
+    background: var(--primary, #6d28d9);
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.teacher-report-filter {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 16px 18px;
+    border: 1px solid var(--border, #e4e7ec);
+    border-radius: 18px;
+    background: #fff;
+}
+
+.teacher-report-filter label {
+    display: grid;
+    gap: 7px;
+    min-width: min(360px, 100%);
+}
+
+.teacher-report-filter label span,
+.teacher-report-filter > div span {
+    color: var(--text-muted, #667085);
+    font-size: .78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.teacher-report-filter select {
+    min-height: 42px;
+    border: 1px solid var(--border, #d0d5dd);
+    border-radius: 11px;
+    padding: 0 12px;
+    background: #fff;
+    color: inherit;
+}
+
+.teacher-report-filter > div {
+    display: grid;
+    gap: 4px;
+    text-align: right;
+}
+
+.teacher-report-warning,
+.teacher-report-critical {
+    border-radius: 16px;
+    padding: 14px 16px;
+}
+
+.teacher-report-warning {
+    border: 1px solid #f4d58d;
+    background: #fff9e9;
+    color: #7a5b00;
+}
+
+.teacher-report-critical {
+    border: 1px solid #f5aaa3;
+    background: #fff3f2;
+    color: #8e1d14;
+}
+
+.teacher-report-critical strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.teacher-report-critical p {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.5;
+}
+
+.teacher-report-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.teacher-report-metric,
+.teacher-report-section {
+    border: 1px solid var(--border, #e4e7ec);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(16, 24, 40, .04);
+}
+
+.teacher-report-metric {
+    min-height: 130px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.teacher-report-metric > span {
+    color: var(--text-muted, #667085);
+    font-size: .78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.teacher-report-metric > strong {
+    margin: 7px 0 4px;
+    font-size: 2rem;
+}
+
+.teacher-report-metric small {
+    color: var(--text-muted, #667085);
+}
+
+.teacher-report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.teacher-report-section {
+    padding: 20px;
+}
+
+.teacher-report-section__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.teacher-report-section__head h2 {
+    margin: 0 0 4px;
+    font-size: 1.15rem;
+}
+
+.teacher-report-section__head p {
+    margin: 0;
+    color: var(--text-muted, #667085);
+    font-size: .9rem;
+}
+
+.teacher-report-section__summary {
+    display: inline-flex;
+    margin-top: 8px;
+    font-size: .84rem;
+}
+
+.teacher-report-expand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(109, 40, 217, .25);
+    border-radius: 11px;
+    padding: 9px 13px;
+    background: #fff;
+    color: var(--primary, #6d28d9);
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.teacher-report-expand[aria-expanded="true"] span:last-child {
+    transform: rotate(180deg);
+}
+
+.teacher-report-section__body {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border, #eaecf0);
+}
+
+.teacher-report-section__body[hidden] {
+    display: none !important;
+}
+
+.teacher-report-student-list,
+.teacher-report-difficulty-list {
+    display: grid;
+}
+
+.teacher-report-student,
+.teacher-report-difficulty {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 13px 2px;
+    border-top: 1px solid var(--border, #eaecf0);
+}
+
+.teacher-report-student:first-child,
+.teacher-report-difficulty:first-child {
+    border-top: 0;
+}
+
+.teacher-report-student__identity {
+    min-width: 0;
+}
+
+.teacher-report-student__identity strong,
+.teacher-report-student__identity span,
+.teacher-report-difficulty div strong,
+.teacher-report-difficulty div span {
+    display: block;
+}
+
+.teacher-report-student__identity span,
+.teacher-report-difficulty div span {
+    margin-top: 3px;
+    color: var(--text-muted, #667085);
+    font-size: .83rem;
+}
+
+.teacher-report-student__metrics {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.teacher-report-student__metrics > span:not(.teacher-report-risk) {
+    color: var(--text-muted, #667085);
+    font-size: .76rem;
+}
+
+.teacher-report-student__metrics > span > strong {
+    display: block;
+    color: var(--text, #101828);
+    font-size: .94rem;
+}
+
+.teacher-report-risk {
+    border-radius: 999px;
+    padding: 5px 9px;
+    font-size: .73rem;
+    font-weight: 900;
+}
+
+.teacher-report-risk.is-critical {
+    background: #fee4e2;
+    color: #b42318;
+}
+
+.teacher-report-risk.is-warning {
+    background: #fff4d6;
+    color: #9a6700;
+}
+
+.teacher-report-risk.is-ok {
+    background: #eafbf1;
+    color: #147a43;
+}
+
+.teacher-report-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.teacher-report-stat-grid > div {
+    border-radius: 13px;
+    padding: 13px;
+    background: var(--surface-soft, #f8f7fb);
+}
+
+.teacher-report-stat-grid span {
+    display: block;
+    color: var(--text-muted, #667085);
+    font-size: .78rem;
+    margin-bottom: 5px;
+}
+
+.teacher-report-stat-grid strong {
+    font-size: 1.18rem;
+}
+
+.teacher-report-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.teacher-report-actions span {
+    color: var(--text-muted, #667085);
+    font-size: .82rem;
+}
+
+.teacher-report-actions button {
+    border: 1px solid rgba(109, 40, 217, .25);
+    border-radius: 10px;
+    padding: 8px 12px;
+    background: #fff;
+    color: var(--primary, #6d28d9);
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.teacher-report-empty,
+.teacher-report-loading {
+    border-radius: 16px;
+    padding: 20px;
+    background: var(--surface-soft, #f8f7fb);
+    color: var(--text-muted, #667085);
+    text-align: center;
+}
+
+.teacher-report-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    color: var(--text-muted, #667085);
+    font-size: .78rem;
+    padding: 0 2px 12px;
+}
+
+@media (max-width: 1100px) {
+    .teacher-report-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .teacher-report-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .teacher-report-hero,
+    .teacher-report-filter,
+    .teacher-report-section__head,
+    .teacher-report-student,
+    .teacher-report-difficulty,
+    .teacher-report-actions,
+    .teacher-report-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .teacher-report-filter > div {
+        text-align: left;
+    }
+
+    .teacher-report-metrics,
+    .teacher-report-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .teacher-report-expand,
+    .teacher-report-primary {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .teacher-report-student__metrics {
+        justify-content: space-between;
+    }
+}
+
+@media print {
+    body.teacher-report-printing #sidebar,
+    body.teacher-report-printing .sidebar,
+    body.teacher-report-printing #topbar,
+    body.teacher-report-printing .topbar,
+    body.teacher-report-printing .sidebar-backdrop,
+    body.teacher-report-printing .teacher-report-primary,
+    body.teacher-report-printing .teacher-report-expand,
+    body.teacher-report-printing .teacher-report-actions button,
+    body.teacher-report-printing .teacher-report-filter select {
+        display: none !important;
+    }
+
+    body.teacher-report-printing .teacher-report-section__body[hidden],
+    body.teacher-report-printing .teacher-report-section__body {
+        display: block !important;
+    }
+
+    body.teacher-report-printing .teacher-report-section,
+    body.teacher-report-printing .teacher-report-metrics,
+    body.teacher-report-printing .teacher-report-grid {
+        break-inside: avoid;
+        box-shadow: none !important;
+    }
+}
+
+
+/* MENTOR.EDU - ETAPA 12C - FILTROS / DETALHES / CSV */
+.teacher-report-hero__actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.teacher-report-secondary{border:1px solid rgba(109,40,217,.26);border-radius:12px;padding:10px 14px;background:#fff;color:var(--primary,#6d28d9);font-weight:800;cursor:pointer}.teacher-report-student-tools{display:grid;grid-template-columns:minmax(200px,1fr) 180px auto auto;align-items:end;gap:10px;margin-bottom:12px;padding:12px;border-radius:14px;background:var(--surface-soft,#f8f7fb)}.teacher-report-student-tools label{display:grid;gap:5px}.teacher-report-student-tools label span{color:var(--text-muted,#667085);font-size:.75rem;font-weight:800}.teacher-report-student-tools input,.teacher-report-student-tools select{min-height:40px;border:1px solid var(--border,#d0d5dd);border-radius:10px;padding:0 11px;background:#fff}.teacher-report-student-tools button{min-height:40px;border:1px solid var(--border,#d0d5dd);border-radius:10px;padding:0 12px;background:#fff;font-weight:800;cursor:pointer}.teacher-report-student-tools>strong{padding-bottom:10px;color:var(--text-muted,#667085);font-size:.8rem;white-space:nowrap}.teacher-report-student[hidden]{display:none!important}.teacher-report-student{display:block}.teacher-report-student__main{display:flex;justify-content:space-between;align-items:center;gap:16px}.teacher-report-student__details-button{border:1px solid rgba(109,40,217,.24);border-radius:9px;padding:7px 10px;background:#fff;color:var(--primary,#6d28d9);font-weight:800;cursor:pointer}.teacher-report-student__details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;padding:12px;border-radius:12px;background:var(--surface-soft,#f8f7fb)}.teacher-report-student__details[hidden]{display:none!important}.teacher-report-student__details span{display:block;margin-bottom:4px;color:var(--text-muted,#667085);font-size:.74rem}.teacher-report-student__detail-reason{grid-column:1/-1}@media(max-width:950px){.teacher-report-student-tools{grid-template-columns:1fr 1fr}}@media(max-width:760px){.teacher-report-student-tools{grid-template-columns:1fr}.teacher-report-student__main{flex-direction:column;align-items:stretch}.teacher-report-student__details{grid-template-columns:1fr}.teacher-report-student__detail-reason{grid-column:auto}.teacher-report-secondary{width:100%}}@media print{body.teacher-report-printing .teacher-report-secondary,body.teacher-report-printing .teacher-report-student-tools,body.teacher-report-printing .teacher-report-student__details-button{display:none!important}body.teacher-report-printing .teacher-report-student__details[hidden],body.teacher-report-printing .teacher-report-student__details{display:grid!important}}
+
+
+/* =========================================================
+   MENTOR.EDU - CORRECAO FREQUENCIA SEM DADOS 12B/12C
+   ========================================================= */
+
+.teacher-report-info {
+    border: 1px solid #b9d7ff;
+    border-radius: 16px;
+    padding: 14px 16px;
+    background: #f2f7ff;
+    color: #174a7e;
+}
+
+.teacher-report-info strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.teacher-report-info p {
+    margin: 0;
+    color: #315f8d;
+    font-size: .9rem;
+    line-height: 1.5;
+}
+
