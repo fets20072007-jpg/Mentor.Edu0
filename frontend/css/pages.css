@@ -2222,3 +2222,88 @@ body[data-role="suporte"] .content-surface { overflow: visible; }
     line-height: 1.5;
 }
 
+/* === ETAPA 14B - ANEXO NO TUTOR DO ALUNO === */
+.mentor-chat-compose--file { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; align-items:end; }
+.mentor-chat-attach-btn { width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; border:1px solid rgba(109,75,195,.28); border-radius:14px; background:#fff; color:#6d4bc3; cursor:pointer; font-size:18px; }
+.mentor-chat-compose-center { min-width:0; display:grid; gap:6px; }
+.mentor-chat-compose-center > input { width:100%; }
+.mentor-chat-file-chip { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 10px; border-radius:10px; background:rgba(109,75,195,.08); color:#5635a6; font-size:12px; font-weight:700; }
+.mentor-chat-file-chip[hidden] { display:none !important; }
+.mentor-chat-file-chip button { border:0; background:transparent; color:inherit; cursor:pointer; font-size:18px; line-height:1; }
+
+/* === ETAPA 14B.2 - COMPOSER COMPACTO + ARQUIVO PRIORITARIO === */
+.mentor-chat-compose.mentor-chat-compose--file {
+    display: grid !important;
+    grid-template-columns: 46px minmax(0, 1fr) auto !important;
+    gap: 10px !important;
+    align-items: end !important;
+    width: 100% !important;
+}
+
+.mentor-chat-compose--file .mentor-chat-attach-btn {
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    align-self: end !important;
+}
+
+.mentor-chat-compose--file .mentor-chat-compose-center {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+.mentor-chat-compose--file [data-chat-input] {
+    width: 100% !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 46px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+}
+
+.mentor-chat-compose--file [data-chat-submit] {
+    width: auto !important;
+    min-width: 92px !important;
+    max-width: 130px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 0 18px !important;
+    margin: 0 !important;
+    align-self: end !important;
+    white-space: nowrap !important;
+}
+
+.mentor-chat-compose--file .mentor-chat-file-chip {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 640px) {
+    .mentor-chat-compose.mentor-chat-compose--file {
+        grid-template-columns: 42px minmax(0, 1fr) auto !important;
+        gap: 7px !important;
+    }
+
+    .mentor-chat-compose--file .mentor-chat-attach-btn,
+    .mentor-chat-compose--file [data-chat-input],
+    .mentor-chat-compose--file [data-chat-submit] {
+        height: 42px !important;
+        min-height: 42px !important;
+    }
+
+    .mentor-chat-compose--file .mentor-chat-attach-btn {
+        width: 42px !important;
+        min-width: 42px !important;
+    }
+
+    .mentor-chat-compose--file [data-chat-submit] {
+        min-width: 72px !important;
+        padding: 0 12px !important;
+    }
+}

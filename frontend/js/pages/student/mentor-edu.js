@@ -447,12 +447,43 @@ function thinkingMarkup() {
 }
 
 function recentConversationContext(history) {
-    const recent = history.slice(-6);
+    const items = Array.isArray(history) ? history : [];
+
+    const recent = items
+        .filter(item => {
+            const role = String(item?.role || "");
+            const text = String(item?.text || "").trim();
+            return (role === "user" || role === "assistant") && text;
+        })
+        .slice(-2);
+
     if (!recent.length) return "";
 
+    const compactText = value => {
+        const text = String(value || "").trim();
+        const limit = 1800;
+
+        if (text.length <= limit) return text;
+
+        const half = Math.floor((limit - 35) / 2);
+        return (
+            text.slice(0, half)
+            + "\n...[trecho intermediário omitido]...\n"
+            + text.slice(-half)
+        );
+    };
+
     return recent
-        .map(item => `${item.role === "user" ? "Aluno" : "Mentor"}: ${item.text}`)
-        .join("\n");
+        .map((item, index) => {
+            const role = item.role === "assistant" ? "Mentor" : "Aluno";
+            const recency =
+                index === recent.length - 1
+                    ? "MAIS RECENTE"
+                    : `anterior ${recent.length - index - 1}`;
+
+            return `${role} (${recency}): ${compactText(item.text)}`;
+        })
+        .join("\n\n");
 }
 
 
@@ -1131,13 +1162,24 @@ export async function renderStudentMentorEdu(container, user, navigate) {
                     <div class="mentor-chat-messages" data-chat-messages aria-live="polite"></div>
                 </div>
 
-                <form class="mentor-chat-compose" data-chat-form>
-                    <input
+                <form class="mentor-chat-compose mentor-chat-compose--file" data-chat-form>
+                    <label class="mentor-chat-attach-btn" title="Anexar PDF, DOCX ou imagem">
+                        <span aria-hidden="true">📎</span>
+                        <input type="file" data-chat-file accept=".pdf,.docx,.png,.jpg,.jpeg,.webp" hidden>
+                    </label>
+
+                    <div class="mentor-chat-compose-center">
+                        <div class="mentor-chat-file-chip" data-chat-file-chip hidden>
+                            <span data-chat-file-name></span>
+                            <button type="button" data-chat-file-remove aria-label="Remover arquivo">×</button>
+                        </div>
+                        <input
                         type="text"
                         placeholder="Pergunte qualquer coisa ao Mentor.Edu..."
                         aria-label="Mensagem para o Mentor Edu"
-                        autocomplete="off"
-                    >
+                        autocomplete="off" data-chat-input>
+                    </div>
+
                     <button type="submit" data-chat-submit>Enviar</button>
                 </form>
             </section>
@@ -1150,8 +1192,12 @@ export async function renderStudentMentorEdu(container, user, navigate) {
     const chat = page.querySelector("[data-mentor-chat]");
     const chatMessages = chat.querySelector("[data-chat-messages]");
     const chatForm = chat.querySelector("[data-chat-form]");
-    const chatInput = chatForm?.querySelector("input");
+    const chatInput = chatForm?.querySelector("[data-chat-input]");
     const chatSubmit = chatForm?.querySelector("[data-chat-submit]");
+    const chatFileInput = chatForm?.querySelector("[data-chat-file]");
+    const chatFileChip = chatForm?.querySelector("[data-chat-file-chip]");
+    const chatFileName = chatForm?.querySelector("[data-chat-file-name]");
+    const chatFileRemove = chatForm?.querySelector("[data-chat-file-remove]");
     let chatBusy = false;
     let chatHistory = readChatHistory(user);
 
@@ -1367,11 +1413,28 @@ function mentorConsumeSessionContext(
 }
 
 async function sendTutorMessage(rawMessage) {
-        const message = String(rawMessage ?? "").trim();
-        if (!message || chatBusy) return;
+        // ETAPA14B2_ARQUIVO_PRIORITARIO
+        // ETAPA14B_ANEXO_ALUNO_V1
+        const typedMessage = String(rawMessage ?? "").trim();
+        const file = chatFileInput?.files?.[0] || null;
+        const message = typedMessage || (
+            file
+                ? "Explique este material de forma didática, destaque os pontos principais e me ajude a estudá-lo."
+                : ""
+        );
+        if ((!message && !file) || chatBusy) return;
+
+        if (file && file.size > 8 * 1024 * 1024) {
+            showToast(page, "O arquivo deve ter no máximo 8 MB.");
+            return;
+        }
 
         openChat();
         chatBusy = true;
+
+        if (chatFileInput) {
+            chatFileInput.disabled = true;
+        }
 
         if (chatInput) {
             chatInput.value = "";
@@ -1379,12 +1442,13 @@ async function sendTutorMessage(rawMessage) {
         }
         if (chatSubmit) {
             chatSubmit.disabled = true;
-            chatSubmit.textContent = "Pensando...";
+            chatSubmit.textContent = file ? "Lendo..." : "Pensando...";
         }
 
         const userMessage = {
             role: "user",
-            text: message,
+            text: (file ? `📎 ${file.name}
+${message}` : message),
             at: Date.now(),
         };
 
@@ -1398,14 +1462,42 @@ async function sendTutorMessage(rawMessage) {
 
         try {
             const previousContext = recentConversationContext(chatHistory.slice(0, -1));
-            const tutorMessage = previousContext
-                ? `Considere este contexto recente apenas para manter a continuidade da conversa:\n${previousContext}\n\nMensagem atual do aluno:\n${message}`
-                : message;
+            const tutorMessage = file
+                ? message
+                : previousContext
+                    ? `Use o CONTEXTO RECENTE abaixo somente para manter continuidade.
 
-            const response = await api.post(
-                "/mentor-ai/student/tutor",
-                { mensagem: tutorMessage },
-            );
+REGRA DE RECÊNCIA:
+- a mensagem ou resposta mais recente tem prioridade máxima;
+- quando o aluno disser "isso", "disso", "essa parte", "esse assunto", "agora", "continue" ou "outro exemplo", ligue a referência ao antecedente COMPATÍVEL MAIS RECENTE;
+- não volte para assunto antigo se as últimas mensagens já mudaram de tema;
+- só use tema mais antigo quando o aluno o citar explicitamente;
+- se a última resposta do Mentor já contém o assunto necessário, continue dela sem pedir repetição.
+
+CONTEXTO RECENTE:
+${previousContext}
+
+MENSAGEM ATUAL DO ALUNO:
+${message}`
+                    : message;
+
+            let response;
+
+            if (file) {
+                const formData = new FormData();
+                formData.append("mensagem", tutorMessage);
+                formData.append("arquivo", file, file.name);
+
+                response = await api.post(
+                    "/mentor-ai/student/material",
+                    formData,
+                );
+            } else {
+                response = await api.post(
+                    "/mentor-ai/student/tutor",
+                    { mensagem: tutorMessage },
+                );
+            }
 
             chatMessages?.querySelector("[data-chat-thinking]")?.remove();
 
@@ -1442,6 +1534,13 @@ async function sendTutorMessage(rawMessage) {
                 chatInput.disabled = false;
                 chatInput.focus();
             }
+            if (chatFileInput) {
+                chatFileInput.disabled = false;
+                chatFileInput.value = "";
+            }
+            if (chatFileChip) chatFileChip.hidden = true;
+            if (chatFileName) chatFileName.textContent = "";
+
             if (chatSubmit) {
                 chatSubmit.disabled = false;
                 chatSubmit.textContent = "Enviar";
@@ -1474,7 +1573,34 @@ async function sendTutorMessage(rawMessage) {
         onStudyNow,
     );
 
-    chatForm?.addEventListener("submit", event => {
+        chatFileInput?.addEventListener("change", () => {
+        const file = chatFileInput.files?.[0] || null;
+        if (!file) {
+            if (chatFileChip) chatFileChip.hidden = true;
+            if (chatFileName) chatFileName.textContent = "";
+            return;
+        }
+        if (file.size > 8 * 1024 * 1024) {
+            showToast(page, "O arquivo deve ter no máximo 8 MB.");
+            chatFileInput.value = "";
+            if (chatFileChip) chatFileChip.hidden = true;
+            if (chatFileName) chatFileName.textContent = "";
+            return;
+        }
+        if (chatFileName) chatFileName.textContent = file.name;
+        if (chatFileChip) chatFileChip.hidden = false;
+        openChat();
+        chatInput?.focus();
+    });
+
+    chatFileRemove?.addEventListener("click", () => {
+        if (chatFileInput) chatFileInput.value = "";
+        if (chatFileChip) chatFileChip.hidden = true;
+        if (chatFileName) chatFileName.textContent = "";
+        chatInput?.focus();
+    });
+
+chatForm?.addEventListener("submit", event => {
         event.preventDefault();
         sendTutorMessage(chatInput?.value);
     });
